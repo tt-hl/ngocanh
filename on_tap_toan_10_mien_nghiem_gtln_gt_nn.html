@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ôn tập Toán 10 - Miền nghiệm & GTLN, GTNN</title>
+<style>
+:root{--ink:#203047;--muted:#627187;--blue:#285b9a;--pale:#edf4fc;--line:#dce5ef;--green:#16764a;--orange:#a85b12;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#173e70,#3679b8);color:white;padding:38px 20px}
+.hero,main{max-width:1000px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;opacity:.85}
+h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.2;margin:.4rem 0}
+header p{max-width:720px;margin:.7rem 0 0;color:#e6effa}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5;overflow:auto;white-space:nowrap;padding:10px max(16px,calc((100% - 1000px)/2))}
+nav a{display:inline-block;color:var(--blue);text-decoration:none;font-weight:650;margin-right:18px;font-size:.9rem}
+main{padding:22px 16px 60px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin:18px 0;box-shadow:0 3px 14px #1c35500a}
+h2{font-size:1.45rem;margin:0 0 12px;color:#1e4779}h3{margin:20px 0 8px;font-size:1.08rem;color:#244c79}
+p{margin:8px 0}.muted{color:var(--muted)}.formula{background:#f0f5fb;border-left:4px solid var(--blue);padding:12px 15px;border-radius:7px;margin:12px 0;font-weight:650;overflow-wrap:anywhere}
+.tip{background:#eff8f2;border-left:4px solid #23945f;padding:12px 15px;border-radius:7px;margin:12px 0}
+.warn{background:#fff6e9;border-left:4px solid #d58a2b;padding:12px 15px;border-radius:7px;margin:12px 0}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;position:relative;padding:8px 8px 8px 43px;margin:7px 0;background:#f7f9fc;border-radius:8px}.steps li:before{content:counter(s);position:absolute;left:10px;top:8px;background:var(--blue);color:#fff;border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;font-weight:700;font-size:.85rem}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}th,td{padding:10px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf3fa}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.mini{background:#f7f9fc;border:1px solid var(--line);padding:13px;border-radius:10px}
+button{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#e8eef6;color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed}
+.question{padding:15px 0;border-top:1px solid var(--line)}.question:first-child{border-top:0}.options label{display:block;padding:7px 10px;margin:5px 0;border:1px solid var(--line);border-radius:8px;cursor:pointer}.options label:hover{background:#f3f7fc}.feedback{margin-top:8px;padding:10px;border-radius:8px;background:#f0f5fb}.correct{color:var(--green);font-weight:700}.wrong{color:#b42318;font-weight:700}
+details{border:1px solid var(--line);border-radius:9px;padding:12px 14px;margin:9px 0}summary{font-weight:700;cursor:pointer;color:#244c79}
+footer{text-align:center;color:var(--muted);padding:20px}
+@media(max-width:600px){.card{padding:16px}table{font-size:.85rem}th,td{padding:7px}}
+@media print{nav,.no-print,button{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}header{background:#fff;color:#123;border-bottom:2px solid #234}header p{color:#345}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Tài liệu ôn tập · Toán lớp 10</div>
+<h1>Miền nghiệm bất phương trình<br>& Bài toán GTLN – GTNN</h1>
+<p>Hệ thống dạng bài, phương pháp giải từng bước, mẹo nhận dạng, ví dụ mẫu và bài tập tự kiểm tra. Học theo quy trình: vẽ đúng miền nghiệm → tìm đúng các đỉnh → tính và so sánh giá trị biểu thức.</p>
+</div></header>
+<nav>
+<a href="#kien-thuc">Kiến thức nền</a><a href="#dang1">Dạng 1–3</a><a href="#dang4">GTLN–GTNN</a><a href="#meo">Mẹo & lỗi sai</a><a href="#luyen">Luyện tập</a>
+</nav>
+<main>
+<section class="card" id="kien-thuc">
+<h2>1. Kiến thức nền cần nhớ</h2>
+<p>Bất phương trình bậc nhất hai ẩn có dạng:</p>
+<div class="formula">ax + by + c &gt; 0 (hoặc &lt;, ≥, ≤), với a và b không đồng thời bằng 0.</div>
+<p>Đường thẳng <b>ax + by + c = 0</b> chia mặt phẳng thành hai nửa mặt phẳng. Miền nghiệm là một trong hai phía đó, có thể kèm hoặc không kèm đường biên.</p>
+<table><tr><th>Dấu</th><th>Cách vẽ đường biên</th><th>Có lấy đường biên?</th></tr>
+<tr><td>&gt; hoặc &lt;</td><td>Nét đứt</td><td>Không</td></tr><tr><td>≥ hoặc ≤</td><td>Nét liền</td><td>Có</td></tr></table>
+<h3>Quy trình tìm miền nghiệm của một bất phương trình</h3>
+<ol class="steps"><li>Đổi dấu bất phương trình thành dấu bằng để có đường thẳng biên.</li><li>Tìm hai điểm thuộc đường thẳng, thường cho x = 0 rồi y = 0.</li><li>Vẽ đường thẳng; dùng nét liền nếu ≥, ≤ và nét đứt nếu &gt;, &lt;.</li><li>Chọn điểm thử, ưu tiên O(0;0) nếu đường thẳng không đi qua O.</li><li>Thay tọa độ điểm thử vào bất phương trình. Đúng thì lấy phía chứa điểm thử; sai thì lấy phía còn lại.</li></ol>
+<div class="tip"><b>Mẹo:</b> Nếu đường thẳng đi qua O(0;0), không dùng O làm điểm thử. Chọn điểm khác như (1;0), (0;1) hoặc (1;1).</div>
+<h3>Ví dụ mẫu</h3>
+<p>Tìm miền nghiệm của <b>2x + y − 4 ≤ 0</b>.</p>
+<ul><li>Đường biên: 2x + y − 4 = 0.</li><li>Cho x = 0 ⇒ y = 4; cho y = 0 ⇒ x = 2. Đường thẳng đi qua (0;4), (2;0).</li><li>Thử O(0;0): −4 ≤ 0 là đúng.</li><li>Kết luận: lấy nửa mặt phẳng chứa O và lấy cả đường thẳng biên.</li></ul>
+</section>
+
+<section class="card" id="dang1">
+<h2>2. Các dạng bài và phương pháp giải</h2>
+<h3>Dạng 1 — Xác định miền nghiệm của một bất phương trình</h3>
+<p><b>Dấu hiệu:</b> Đề chỉ có một bất phương trình dạng ax + by + c ⋚ 0.</p>
+<p><b>Phương pháp:</b> Làm đúng 5 bước ở phần kiến thức nền. Không cần tìm giao điểm của nhiều đường.</p>
+<details><summary>Ví dụ: x − 2y + 4 &gt; 0</summary>
+<p>Đường biên: x − 2y + 4 = 0. Hai điểm dễ lấy: (-4;0), (0;2). Thử O: 4 &gt; 0 đúng. Vậy lấy nửa mặt phẳng chứa O, không lấy đường biên (vẽ nét đứt).</p></details>
+<h3>Dạng 2 — Xác định miền nghiệm của hệ bất phương trình</h3>
+<p><b>Dấu hiệu:</b> Đề cho nhiều bất phương trình cùng lúc, thường có x ≥ 0, y ≥ 0 và các điều kiện tuyến tính khác.</p>
+<ol class="steps"><li>Vẽ tất cả các đường thẳng biên.</li><li>Với từng bất phương trình, xác định nửa mặt phẳng thỏa mãn bằng điểm thử.</li><li>Phần chung thỏa mãn tất cả điều kiện chính là miền nghiệm của hệ.</li><li>Xác định các đỉnh của miền nghiệm nếu đề yêu cầu tìm GTLN, GTNN.</li></ol>
+<div class="warn"><b>Đừng nhầm:</b> Miền nghiệm của hệ là phần giao của các miền, không phải phần hợp và cũng không phải chỉ là vùng nằm dưới một đường thẳng.</div>
+<details><summary>Ví dụ hệ mẫu</summary>
+<div class="formula">x ≥ 0; y ≥ 0; x + y ≤ 4; x + 2y ≤ 6</div>
+<p>Miền nghiệm nằm trong góc phần tư thứ nhất và ở phía thỏa mãn hai điều kiện cuối. Các đỉnh là (0;0), (4;0), (2;2), (0;3).</p>
+</details>
+<h3>Dạng 3 — Kiểm tra một điểm có thuộc miền nghiệm hay không</h3>
+<p><b>Phương pháp nhanh:</b> Thay x, y của điểm vào từng bất phương trình. Đúng tất cả thì điểm thuộc miền nghiệm; chỉ cần sai một điều kiện thì không thuộc.</p>
+<details><summary>Ví dụ: A(2;3) có thuộc hệ x ≥ 0, y ≥ 0, x + y ≤ 5?</summary>
+<p>2 ≥ 0 đúng; 3 ≥ 0 đúng; 2 + 3 ≤ 5 đúng. Vậy A thuộc miền nghiệm.</p></details>
+<h3>Dạng 4 — Tìm giao điểm và tọa độ các đỉnh</h3>
+<p><b>Phương pháp:</b> Giao của hai đường thẳng được tìm bằng cách giải hệ hai phương trình. Giao với trục Ox thì đặt y = 0; giao với Oy thì đặt x = 0.</p>
+<div class="formula">Ví dụ: x + y = 4; x + 2y = 6 ⇒ trừ hai phương trình được y = 2 ⇒ x = 2. Giao điểm là (2;2).</div>
+<p><b>Kiểm tra quan trọng:</b> Một giao điểm chỉ là đỉnh của miền nghiệm nếu nó thỏa mãn tất cả bất phương trình trong hệ.</p>
+</section>
+
+<section class="card" id="dang4">
+<h2>3. Bài toán tìm Fmax – Fmin</h2>
+<p>Đề thường cho miền nghiệm của một hệ bất phương trình và yêu cầu tìm giá trị lớn nhất/nhỏ nhất của biểu thức bậc nhất:</p>
+<div class="formula">F = ax + by (hoặc F = ax + by + c)</div>
+<div class="tip"><b>Nguyên tắc vàng:</b> Nếu miền nghiệm là đa giác đóng, bị chặn thì GTLN và GTNN của biểu thức bậc nhất đạt tại ít nhất một đỉnh của đa giác.</div>
+<h3>Quy trình giải 4 bước</h3>
+<ol class="steps"><li>Tìm miền nghiệm của hệ.</li><li>Tìm tọa độ tất cả các đỉnh của miền nghiệm.</li><li>Thay tọa độ từng đỉnh vào biểu thức F.</li><li>So sánh các kết quả: số lớn nhất là Fmax, số nhỏ nhất là Fmin.</li></ol>
+<h3>Ví dụ giải hoàn chỉnh</h3>
+<p>Tìm GTLN, GTNN của <b>F = 3x + 2y</b>, biết:</p>
+<div class="formula">x ≥ 0; y ≥ 0; x + y ≤ 4; x + 2y ≤ 6</div>
+<p>Các đỉnh miền nghiệm: A(0;0), B(4;0), C(2;2), D(0;3).</p>
+<table><tr><th>Đỉnh</th><th>Thay vào F = 3x + 2y</th><th>Giá trị</th></tr>
+<tr><td>A(0;0)</td><td>3·0 + 2·0</td><td>0</td></tr>
+<tr><td>B(4;0)</td><td>3·4 + 2·0</td><td>12</td></tr>
+<tr><td>C(2;2)</td><td>3·2 + 2·2</td><td>10</td></tr>
+<tr><td>D(0;3)</td><td>3·0 + 2·3</td><td>6</td></tr></table>
+<div class="tip"><b>Kết luận:</b> Fmax = 12 tại B(4;0); Fmin = 0 tại A(0;0).</div>
+<h3>Các tình huống cần chú ý</h3>
+<ul><li><b>Miền nghiệm bị chặn:</b> Thường là một đa giác kín; xét các đỉnh để tìm max/min.</li><li><b>Miền nghiệm không bị chặn:</b> Không được tự động kết luận có cả max và min. Cần xét hướng miền kéo dài và biểu thức F có thể tăng/giảm vô hạn hay không.</li><li><b>Nhiều đỉnh cho cùng giá trị:</b> Có thể có nhiều điểm đạt GTLN hoặc GTNN.</li><li><b>Miền nghiệm rỗng:</b> Không có điểm nào thỏa hệ, nên không có giá trị max/min trên miền đó.</li></ul>
+</section>
+
+<section class="card" id="meo">
+<h2>4. Mẹo làm nhanh và lỗi thường gặp</h2>
+<div class="grid">
+<div class="mini"><b>Vẽ đường thẳng nhanh</b><p>Cho x = 0 tìm y; cho y = 0 tìm x. Có hai điểm là vẽ được đường.</p></div>
+<div class="mini"><b>Chọn điểm thử</b><p>Ưu tiên O(0;0), vì thay số thường nhanh. Nếu O nằm trên đường biên thì chọn điểm khác.</p></div>
+<div class="mini"><b>Tìm giao điểm</b><p>Giải hệ hai phương trình; dùng phép cộng/trừ để khử ẩn khi hệ thuận lợi.</p></div>
+<div class="mini"><b>Tính F</b><p>Lập bảng gồm tên đỉnh, tọa độ, giá trị F để tránh bỏ sót.</p></div>
+</div>
+<table><tr><th>Lỗi sai</th><th>Cách khắc phục</th></tr>
+<tr><td>Chọn nhầm phía miền nghiệm</td><td>Luôn thay điểm thử vào bất phương trình gốc.</td></tr>
+<tr><td>Vẽ nét liền/nét đứt sai</td><td>Nhớ ≥, ≤ là nét liền; &gt;, &lt; là nét đứt.</td></tr>
+<tr><td>Nhận giao điểm là đỉnh dù không thỏa hệ</td><td>Thử giao điểm vào tất cả điều kiện của hệ.</td></tr>
+<tr><td>Bỏ sót đỉnh nằm trên trục tọa độ</td><td>Kiểm tra cả giao điểm các đường và giao với hai trục.</td></tr>
+<tr><td>Chọn max/min bằng cảm tính</td><td>Tính F tại từng đỉnh rồi mới so sánh.</td></tr></table>
+<h3>Checklist trước khi nộp bài</h3>
+<ul><li>Đã vẽ đủ các đường biên chưa?</li><li>Đã chọn đúng phía cho từng bất phương trình chưa?</li><li>Đã lấy phần giao của tất cả miền chưa?</li><li>Đã kiểm tra mọi đỉnh có thỏa hệ không?</li><li>Đã tính F tại tất cả đỉnh và kết luận đúng yêu cầu chưa?</li></ul>
+</section>
+
+<section class="card" id="luyen">
+<h2>5. Bài tập tự luyện có đáp án</h2>
+<p class="muted">Chọn đáp án cho từng câu, sau đó bấm “Chấm bài”. Hãy tự làm trước khi xem giải thích.</p>
+<div id="quiz"></div>
+<button id="grade" class="no-print">Chấm bài</button> <button id="reset" class="secondary no-print">Làm lại</button>
+<div id="result" aria-live="polite"></div>
+<details><summary>Bài tự luận 1 — Vẽ miền nghiệm</summary>
+<p>Tìm miền nghiệm của x + y ≤ 6, x ≥ 0, y ≥ 0. Gợi ý: vẽ đường thẳng x + y = 6, tìm giao điểm với hai trục rồi lấy phần trong góc phần tư thứ nhất nằm dưới đường thẳng. Các đỉnh: (0;0), (6;0), (0;6).</p></details>
+<details><summary>Bài tự luận 2 — Tìm GTLN, GTNN</summary>
+<p>Tìm max/min của F = 2x + y với x ≥ 0, y ≥ 0, x + y ≤ 6. Các đỉnh: (0;0), (6;0), (0;6). F lần lượt là 0, 12, 6. Vậy Fmax = 12; Fmin = 0.</p></details>
+<details><summary>Bài tự luận 3 — Tìm giao điểm</summary>
+<p>Tìm giao điểm của 2x + y = 8 và x + y = 5. Lấy phương trình đầu trừ phương trình sau: x = 3; suy ra y = 2. Giao điểm (3;2).</p></details>
+</section>
+<section class="card">
+<h2>6. Lộ trình ôn tập gợi ý</h2>
+<table><tr><th>Buổi</th><th>Nội dung</th><th>Mục tiêu</th></tr>
+<tr><td>1</td><td>Bất phương trình một ẩn hai ẩn; đường thẳng biên; điểm thử</td><td>Vẽ đúng miền nghiệm của một bất phương trình.</td></tr>
+<tr><td>2</td><td>Hệ bất phương trình; phần giao; xác định đỉnh</td><td>Vẽ đúng miền nghiệm của hệ.</td></tr>
+<tr><td>3</td><td>Giao điểm hai đường thẳng; kiểm tra đỉnh</td><td>Tìm đủ các đỉnh và loại giao điểm không hợp lệ.</td></tr>
+<tr><td>4</td><td>Bài toán Fmax, Fmin; bài toán thực tế</td><td>Lập bảng giá trị và kết luận chính xác.</td></tr>
+<tr><td>5</td><td>Luyện đề tổng hợp và chữa lỗi</td><td>Giải độc lập, trình bày đủ bước.</td></tr></table>
+<div class="tip"><b>Cách học hiệu quả:</b> Mỗi dạng làm 2–3 bài từ dễ đến khó. Khi sai, ghi rõ sai ở bước vẽ đường, chọn phía, tìm đỉnh hay tính F; không chỉ chép đáp án đúng.</div>
+</section>
+</main>
+<footer>Tài liệu ôn tập Toán 10 · Có thể mở offline trên trình duyệt hoặc in thành PDF bằng Ctrl + P.</footer>
+<script>
+const qs=[
+{q:"Bất phương trình x + y < 3 có đường biên được vẽ bằng nét nào?",o:["Nét liền","Nét đứt","Không vẽ đường biên"],a:1,e:"Dấu < không lấy đường biên nên dùng nét đứt."},
+{q:"Với x + y ≤ 5, thử điểm O(0;0) cho kết quả gì?",o:["Thỏa mãn","Không thỏa mãn","Không xác định"],a:0,e:"0 + 0 ≤ 5 là đúng, nên lấy phía chứa O."},
+{q:"Muốn tìm giao điểm của hai đường thẳng, ta thường làm gì?",o:["Cộng tọa độ hai điểm bất kỳ","Giải hệ gồm hai phương trình đường thẳng","Chỉ đặt x = 0"],a:1,e:"Giao điểm phải thỏa mãn đồng thời cả hai phương trình."},
+{q:"Một điểm thuộc miền nghiệm của hệ khi nào?",o:["Thỏa mãn ít nhất một bất phương trình","Thỏa mãn bất phương trình đầu tiên","Thỏa mãn tất cả bất phương trình"],a:2,e:"Miền nghiệm hệ là phần giao, nên phải thỏa mãn tất cả điều kiện."},
+{q:"Trên một đa giác đóng, bị chặn, biểu thức F = ax + by đạt max/min ở đâu?",o:["Ít nhất một đỉnh","Luôn ở gốc tọa độ","Mọi điểm đều cho cùng kết quả"],a:0,e:"Giá trị lớn nhất và nhỏ nhất của hàm bậc nhất đạt tại ít nhất một đỉnh."},
+{q:"Cho các đỉnh (0;0), (3;0), (0;4), F = 2x + y. Fmax bằng bao nhiêu?",o:["6","4","10"],a:0,e:"F lần lượt bằng 0, 6, 4; lớn nhất là 6."},
+{q:"Giao điểm của x + y = 5 và x − y = 1 là điểm nào?",o:["(2;3)","(3;2)","(4;1)"],a:1,e:"Cộng hai phương trình: 2x = 6 nên x = 3, y = 2."}
+];
+const root=document.getElementById('quiz');
+qs.forEach((q,i)=>{const d=document.createElement('div');d.className='question';d.innerHTML=`<b>Câu ${i+1}. ${q.q}</b><div class="options">${q.o.map((v,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${v}</label>`).join('')}</div><div class="feedback" id="f${i}" hidden></div>`;root.appendChild(d)});
+document.getElementById('grade').onclick=()=>{let score=0,done=0;qs.forEach((q,i)=>{const s=document.querySelector(`input[name="q${i}"]:checked`),f=document.getElementById('f'+i);f.hidden=false;if(s){done++;if(+s.value===q.a){score++;f.innerHTML='<span class="correct">Chính xác.</span> '+q.e}else{f.innerHTML='<span class="wrong">Chưa đúng.</span> Đáp án: '+q.o[q.a]+'. '+q.e}}else{f.innerHTML='<span class="wrong">Chưa chọn đáp án.</span> Đáp án: '+q.o[q.a]+'. '+q.e}});document.getElementById('result').innerHTML=`<div class="tip"><b>Kết quả: ${score}/${qs.length} câu đúng</b> · Đã trả lời ${done}/${qs.length} câu.</div>`};
+document.getElementById('reset').onclick=()=>{document.querySelectorAll('#quiz input').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>x.hidden=true);document.getElementById('result').innerHTML=''};
+</script>
+</body></html>
